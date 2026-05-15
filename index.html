@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruitie Buddie - Nông sản Việt, Khí chất riêng</title>
+    <meta name="description" content="Fruitie Buddie - Trái cây sấy Việt Nam cao cấp. Tự do Mix & Match hộp quà trái cây sấy theo sở thích riêng của bạn.">
+    <link rel="stylesheet" href="assets/css/style.css?v=2">
+    <link rel="stylesheet" href="assets/css/home.css?v=3">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo-area" id="logoLink">
+                <div class="logo-icon">
+                    <img src="assets/images/logo-web.webp" alt="Fruitie Buddie Logo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                </div>
+                <div class="logo-text">
+                    <h1>Fruitie Buddie</h1>
+                    <span class="slogan">"Nông sản Việt – Khí chất riêng"</span>
+                </div>
+            </a>
+            <div class="user-area">
+                <button class="icon-btn" id="cartBtn">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="icon-btn" id="loginBtn">
+                    <i class="fas fa-user-circle"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION with Parallax -->
+    <section class="hero">
+        <!-- Floating decorative elements for parallax -->
+        <div class="hero-deco deco-1 parallax-layer" data-depth="0.3"><i class="fas fa-lemon"></i></div>
+        <div class="hero-deco deco-2 parallax-layer" data-depth="0.6"><i class="fas fa-apple-whole"></i></div>
+        <div class="hero-deco deco-3 parallax-layer" data-depth="0.4"><i class="fas fa-leaf"></i></div>
+        <div class="hero-deco deco-4 parallax-layer" data-depth="0.8"><i class="fas fa-seedling"></i></div>
+        <div class="hero-deco deco-5 parallax-layer" data-depth="0.5"><i class="fas fa-circle-dot"></i></div>
+
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2>Ăn vặt thông minh<br>Cùng <span class="highlight">Fruitie Buddie</span></h2>
+                    <p>Trái cây sấy Việt Nam — Tiện lợi, thơm ngon, đậm đà hương vị quê hương. Trải nghiệm tự mix trái cây theo sở thích của bạn!</p>
+                    <div class="hero-features">
+                        <span><i class="fas fa-check-circle"></i> 100% Tự nhiên</span>
+                        <span><i class="fas fa-check-circle"></i> Không chất bảo quản</span>
+                        <span><i class="fas fa-check-circle"></i> Tự do Mix & Match</span>
+                    </div>
+                    <a href="product.html" class="cta-btn" id="heroCta">
+                        <i class="fas fa-wand-magic-sparkles"></i> Tạo Combo Ngay
+                    </a>
+                </div>
+                <div class="hero-card parallax-layer" data-depth="0.2">
+                    <div class="hero-stage js-3d-stage" data-initial-x="-14" data-initial-y="18" data-auto-spin="0.08">
+                        <div class="hero-stage-shadow"></div>
+                        <div class="hero-model">
+                            <div class="hero-pack">
+                                <div class="hero-pack-face hero-pack-front">
+                                    <div class="hero-pack-brand">Fruitie</div>
+                                    <div class="hero-pack-fruit hero-pack-fruit-a"></div>
+                                    <div class="hero-pack-fruit hero-pack-fruit-b"></div>
+                                </div>
+                                <div class="hero-pack-face hero-pack-back"></div>
+                                <div class="hero-pack-face hero-pack-left"></div>
+                                <div class="hero-pack-face hero-pack-right"></div>
+                                <div class="hero-pack-face hero-pack-top"></div>
+                                <div class="hero-pack-face hero-pack-bottom"></div>
+                            </div>
+                            <div class="hero-chip hero-chip-1"></div>
+                            <div class="hero-chip hero-chip-2"></div>
+                            <div class="hero-chip hero-chip-3"></div>
+                        </div>
+                        <span class="stage-hint">Kéo để xoay</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCT SHOWCASE -->
+    <section class="product-showcase" id="productSection">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-fire" style="color: var(--primary-orange);"></i> SẢN PHẨM CỦA CHÚNG TÔI</h2>
+            <div class="product-grid" id="productGrid">
+                <!-- Rendered by home.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- QUICK VIEW MODAL -->
+    <div class="modal" id="quickViewModal">
+        <div class="modal-content" style="max-width: 800px; width: 90%;">
+            <span class="modal-close" id="closeQuickView" style="position: absolute; right: 20px; top: 20px; cursor: pointer; font-size: 24px;">&times;</span>
+            <div class="quick-view-body" style="display: flex; flex-wrap: wrap; gap: 30px; margin-top: 10px;">
+                <!-- 3D preview goes here -->
+                <div class="qv-left" id="qvStageContainer" style="flex: 1; min-width: 300px; display: flex; justify-content: center; align-items: center; background: #f8f9fa; border-radius: 12px; padding: 20px;">
+                </div>
+                <!-- Details go here -->
+                <div class="qv-right" style="flex: 1; min-width: 300px; display: flex; flex-direction: column;">
+                    <h2 id="qvName" style="font-size: 24px; color: var(--fresh-green); margin-bottom: 10px;">Tên SP</h2>
+                    <p id="qvDesc" style="color: var(--text-muted); margin-bottom: 20px; font-size: 15px;"></p>
+                    
+                    <div style="background: rgba(76,175,80,0.05); padding: 16px; border-radius: 12px; margin-bottom: 24px; border: 1px solid rgba(76,175,80,0.2);">
+                        <h4 style="font-size: 14px; margin-bottom: 8px; color: #2e7d32;"><i class="fas fa-shield-check"></i> Nguồn gốc xuất xứ</h4>
+                        <p id="qvOrigin" style="font-size: 14px; color: #444; line-height: 1.5;"></p>
+                    </div>
+
+                    <div style="margin-bottom: 24px; display: flex; align-items: center; gap: 16px;">
+                        <span style="font-weight: 600;">Số lượng:</span>
+                        <div class="qty-control" style="display: flex; align-items: center; background: #f1f1f1; border-radius: 8px; overflow: hidden;">
+                            <button id="qvMinus" style="border: none; background: transparent; padding: 8px 12px; cursor: pointer; font-size: 16px;">-</button>
+                            <input type="number" id="qvQty" value="1" min="1" style="width: 40px; text-align: center; border: none; background: transparent; font-weight: 600; pointer-events: none;">
+                            <button id="qvPlus" style="border: none; background: transparent; padding: 8px 12px; cursor: pointer; font-size: 16px;">+</button>
+                        </div>
+                        <span style="font-weight: 600; margin-left: auto;">Tổng:</span>
+                        <span id="qvTotal" style="font-size: 20px; font-weight: 800; color: var(--primary-orange);">0đ</span>
+                    </div>
+
+                    <div style="display: flex; gap: 12px; margin-top: auto;">
+                        <button id="qvBuyBtn" style="flex: 1; padding: 14px; border: none; border-radius: 12px; background: var(--primary-orange); color: white; font-weight: 700; cursor: pointer; transition: 0.2s;"><i class="fas fa-cart-plus"></i> Chọn Mua</button>
+                        <a id="qvCustomBtn" href="#" style="flex: 1; padding: 14px; text-align: center; border: 2px solid var(--primary-orange); border-radius: 12px; background: transparent; color: var(--primary-orange); font-weight: 700; text-decoration: none; transition: 0.2s;"><i class="fas fa-wand-magic-sparkles"></i> Tùy Chỉnh</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-content" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+            <p>&copy; 2026 Fruitie Buddie — Nông sản Việt, Khí chất riêng</p>
+            <a href="origin.html" style="color: var(--primary-orange); text-decoration: none; font-weight: 600;"><i class="fas fa-search-location"></i> Truy xuất nguồn gốc</a>
+        </div>
+    </footer>
+
+    <script src="assets/js/products-data.js"></script>
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/home.js?v=4"></script>
+</body>
+</html>

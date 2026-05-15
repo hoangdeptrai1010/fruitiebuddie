@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truy Xuất Nguồn Gốc - Fruitie Buddie</title>
+    <meta name="description" content="Truy xuất nguồn gốc sản phẩm Fruitie Buddie — minh bạch từ vườn đến tay bạn.">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .origin-hero {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%);
+            padding: 60px 0 48px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .origin-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 80%, rgba(255,255,255,0.4), transparent 50%),
+                        radial-gradient(circle at 70% 20%, rgba(255,255,255,0.3), transparent 50%);
+        }
+        .origin-hero h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #1b5e20;
+            margin-bottom: 12px;
+            position: relative;
+        }
+        .origin-hero p {
+            font-size: 16px;
+            color: #2e7d32;
+            max-width: 520px;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            position: relative;
+        }
+        .trust-badge {
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(8px);
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #1b5e20;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .trust-badge i {
+            margin-right: 6px;
+            color: var(--fresh-green);
+        }
+
+        .origin-section {
+            padding: 60px 0 80px;
+        }
+        .origin-section-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-color);
+            margin-bottom: 40px;
+        }
+        .origin-section-title i {
+            color: var(--fresh-green);
+            margin-right: 8px;
+        }
+
+        .origin-table-wrapper {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .origin-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        
+        .origin-table th {
+            padding: 16px 24px;
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: rgba(245, 245, 245, 0.6);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .origin-table td {
+            padding: 20px 24px;
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+            vertical-align: middle;
+        }
+
+        .origin-table tr:hover td {
+            background: rgba(245, 124, 0, 0.03);
+        }
+
+        .origin-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .origin-fruit-col {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            color: var(--text-color);
+            font-size: 15px;
+        }
+        
+        .origin-fruit-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--primary-orange);
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(245, 124, 0, 0.4);
+        }
+
+        .origin-supplier-wrap {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .origin-supplier-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--fresh-green);
+            cursor: pointer;
+            border-bottom: 1px dashed var(--fresh-green);
+            transition: color 0.2s;
+        }
+        
+        .origin-supplier-name:hover {
+            color: #2e7d32;
+        }
+
+        .origin-hover-card {
+            position: absolute;
+            bottom: calc(100% + 12px);
+            left: 50%;
+            transform: translateX(-50%) translateY(8px);
+            width: 300px;
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 10px 40px -10px rgba(0,0,0,0.2);
+            border: 1px solid var(--border-color);
+            z-index: 50;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+            text-align: left;
+            transform-origin: bottom center;
+        }
+        
+        .origin-hover-card::before {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%) rotate(45deg);
+            width: 16px;
+            height: 16px;
+            background: white;
+            border-bottom: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+        }
+        
+        .origin-hover-card.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0) scale(1);
+        }
+
+        .hover-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+        }
+
+        .hover-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+        
+        .hover-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .hover-row i {
+            width: 16px;
+            color: var(--primary-orange);
+            margin-top: 2px;
+        }
+        
+        .hover-row .hover-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+            display: block;
+        }
+        
+        .hover-row .hover-value {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .origin-footer-note {
+            text-align: center;
+            max-width: 600px;
+            margin: 48px auto 0;
+            padding: 24px;
+            background: linear-gradient(135deg, #f1f8e9, #fff8e1);
+            border-radius: 16px;
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        .origin-footer-note i {
+            color: var(--primary-orange);
+            margin-right: 6px;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: #aaa;
+            padding: 24px 0;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .origin-hero h2 { font-size: 26px; }
+            .origin-table th, .origin-table td { padding: 12px 16px; }
+            .origin-hover-card { width: 260px; }
+        }
+        @media (max-width: 480px) {
+            .origin-table th, .origin-table td { font-size: 13px; padding: 10px 12px; }
+            .origin-supplier-name { font-size: 13px; }
+            .origin-fruit-col { font-size: 13px; }
+            .origin-hover-card { left: auto; right: 0; transform: translateY(8px); }
+            .origin-hover-card::before { left: auto; right: 24px; transform: rotate(45deg); }
+            .origin-hover-card.visible { transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo-area" id="logoLink">
+                <div class="logo-icon">
+                    <img src="assets/images/logo-web.webp" alt="Fruitie Buddie Logo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                </div>
+                <div class="logo-text">
+                    <h1>Fruitie Buddie</h1>
+                    <span class="slogan">"Nông sản Việt – Khí chất riêng"</span>
+                </div>
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="origin-hero">
+        <div class="container">
+            <h2><i class="fas fa-shield-halved"></i> Truy Xuất Nguồn Gốc</h2>
+            <p>Minh bạch từ vườn đến tay bạn — mỗi loại trái cây trong sản phẩm Fruitie Buddie đều có nguồn gốc rõ ràng từ nhà cung cấp uy tín.</p>
+            <div class="trust-badges">
+                <span class="trust-badge"><i class="fas fa-leaf"></i> Nguyên liệu tự nhiên</span>
+                <span class="trust-badge"><i class="fas fa-certificate"></i> NCC đã kiểm duyệt</span>
+                <span class="trust-badge"><i class="fas fa-qrcode"></i> Truy xuất qua QR</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ORIGIN GRID -->
+    <section class="origin-section">
+        <div class="container">
+            <h2 class="origin-section-title"><i class="fas fa-seedling"></i> Danh sách Nhà cung cấp</h2>
+            <p style="text-align:center; color:var(--text-muted); margin-bottom:32px; font-size:14px;">Di chuột (hoặc chạm) vào tên nhà cung cấp để xem chi tiết</p>
+            <div class="origin-table-wrapper">
+                <table class="origin-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 35%;">Loại trái cây</th>
+                            <th style="width: 65%;">Nhà cung cấp đã kiểm duyệt</th>
+                        </tr>
+                    </thead>
+                    <tbody id="originTableBody">
+                        <!-- Rendered by origin.js -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="origin-footer-note">
+                <i class="fas fa-info-circle"></i>
+                Hệ thống hiển thị danh sách nhà cung cấp tổng quát cho từng loại nguyên liệu để đảm bảo tính khả thi trong vận hành bán lẻ. Thông tin được cập nhật định kỳ.
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Fruitie Buddie — Nông sản Việt, Khí chất riêng</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/origin-data.js"></script>
+    <script src="assets/js/origin.js"></script>
+</body>
+</html>

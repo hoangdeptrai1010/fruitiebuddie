@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mix & Match - Fruitie Buddie</title>
+    <meta name="description" content="Tạo hộp quà trái cây sấy theo ý bạn — chọn khối lượng, chia hộp, chọn topping và bao bì.">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/combo.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo-area" id="logoLink">
+                <div class="logo-icon">
+                    <img src="assets/images/logo-web.webp" alt="Fruitie Buddie Logo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                </div>
+                <div class="logo-text">
+                    <h1>Fruitie Buddie</h1>
+                    <span class="slogan">"Nông sản Việt – Khí chất riêng"</span>
+                </div>
+            </a>
+            <div class="user-area">
+                <button class="icon-btn" id="cartBtn">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- BUILDER SECTION -->
+    <section class="builder-section container">
+        <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Quay lại trang chủ</a>
+
+        <div class="builder-header">
+            <h2><i class="fas fa-wand-magic-sparkles" style="color:var(--primary-orange)"></i> TẠO HỘP QUÀ CỦA RIÊNG BẠN</h2>
+            <p style="color: var(--text-muted);">Trải nghiệm Mix & Match qua 4 bước đơn giản</p>
+        </div>
+
+        <div class="builder-layout">
+            <!-- LEFT: STEPS -->
+            <div class="steps-area">
+                <!-- Step 1: Khối lượng -->
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Chọn khối lượng tổng</div>
+                    <div class="options-grid" id="weightOptions">
+                        <button data-weight="300" class="option-btn weight-btn">300g</button>
+                        <button data-weight="500" class="option-btn weight-btn">500g</button>
+                        <button data-weight="1000" class="option-btn weight-btn">1000g</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Chia hộp -->
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Chia thành các hộp nhỏ</div>
+                    <div class="options-grid" id="splitOptions">
+                        <p style="color: #888;">Vui lòng chọn khối lượng ở bước 1</p>
+                    </div>
+                    <div class="custom-split" id="customSplit" style="display: none;">
+                        <input type="text" id="customSplitInput" placeholder="Ví dụ: 200,100">
+                        <button id="applyCustomSplit">Áp dụng</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Topping -->
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Chọn trái cây cho từng hộp</div>
+                    <div id="boxFruitsContainer">
+                        <p style="color: #888;">Vui lòng chia hộp ở bước 2 trước</p>
+                    </div>
+                </div>
+
+                <!-- Step 4: Bao bì -->
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <div class="step-title">Chọn phong cách đóng gói</div>
+                    <div class="package-grid" id="packageOptions">
+                        <!-- Rendered dynamically from products.json packaging -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: SUMMARY -->
+            <div class="summary-area">
+                <div class="builder-preview-card">
+                    <div class="builder-preview-copy">
+                        <span class="preview-kicker">3D Preview</span>
+                        <h3 id="builderPreviewTitle">Mô hình combo của bạn</h3>
+                        <p id="builderPreviewMeta">Chọn trái cây và bao bì, mô hình sẽ thay đổi theo thời gian thực.</p>
+                    </div>
+                    <div class="builder-preview-stage js-3d-stage" id="builder3dStage" data-initial-x="-16" data-initial-y="18" data-auto-spin="0.06">
+                        <div class="builder-stage-shadow"></div>
+                        <div id="builder3dScene"></div>
+                        <span class="stage-hint">Kéo để xoay</span>
+                    </div>
+                </div>
+                <div class="order-summary">
+                    <h4><i class="fas fa-receipt" style="color:var(--primary-orange)"></i> HÓA ĐƠN TẠM TÍNH</h4>
+                    <div class="summary-details">
+                        <div class="summary-row">
+                            <span>Khối lượng:</span>
+                            <span id="summaryWeight">0g</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Số hộp:</span>
+                            <span id="summaryBoxes">0 hộp</span>
+                        </div>
+                        <div class="summary-row" style="flex-direction: column; gap: 8px;">
+                            <span>Chi tiết:</span>
+                            <div id="summaryBoxDetails" style="color: var(--text-muted); font-size: 14px;">-</div>
+                        </div>
+                        <div class="summary-row">
+                            <span>Bao bì:</span>
+                            <span id="summaryPackage">-</span>
+                        </div>
+                        <div class="summary-row total-row">
+                            <span>TỔNG:</span>
+                            <span id="totalPrice">0đ</span>
+                        </div>
+                    </div>
+                    <button class="checkout-btn" id="checkoutBtn">
+                        <i class="fas fa-cart-plus"></i> CHỐT ĐƠN
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-content" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+            <p>&copy; 2026 Fruitie Buddie — Nông sản Việt, Khí chất riêng</p>
+            <a href="origin.html" style="color: var(--primary-orange); text-decoration: none; font-weight: 600;"><i class="fas fa-search-location"></i> Truy xuất nguồn gốc</a>
+        </div>
+    </footer>
+
+    <script src="assets/js/products-data.js"></script>
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/combo.js"></script>
+</body>
+</html>
