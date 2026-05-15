@@ -40,6 +40,11 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <span class="hover-value">Từ năm ${item.since}</span>
                             </div>
                         </div>
+                        <div style="margin-top: 12px; border-top: 1px dashed #eee; padding-top: 12px; text-align: center;">
+                            <a href="${item.website || '#'}" target="_blank" style="color: var(--primary-orange); text-decoration: none; font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 6px;">
+                                <i class="fas fa-external-link-alt"></i> Truy cập Website
+                            </a>
+                        </div>
                     </div>
                 </div>
             </td>

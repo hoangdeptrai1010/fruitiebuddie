@@ -123,7 +123,8 @@ window.openQuickView = function(productId) {
         const fruitName = prod.name.replace(' sấy dẻo', '').replace(' sấy', '');
         const supplier = window.__ORIGIN_DATA__.suppliers.find(s => s.fruit.toLowerCase().includes(fruitName.toLowerCase()) || fruitName.toLowerCase().includes(s.fruit.toLowerCase()));
         if (supplier) {
-            originHtml = `<strong>Nhà cung cấp:</strong> ${supplier.supplier}<br><strong>Khu vực:</strong> ${supplier.region}<br><strong>Hợp tác từ:</strong> năm ${supplier.since}`;
+            originHtml = `<strong>Nhà cung cấp:</strong> ${supplier.supplier}<br><strong>Khu vực:</strong> ${supplier.region}<br><strong>Hợp tác từ:</strong> năm ${supplier.since}
+            <div style="margin-top: 8px;"><a href="origin.html" target="_blank" style="color: var(--primary-orange); text-decoration: none; font-weight: 600; font-size: 13px;"><i class="fas fa-search-location"></i> Xem chi tiết hồ sơ nguồn gốc &raquo;</a></div>`;
         }
     }
     document.getElementById('qvOrigin').innerHTML = originHtml;
